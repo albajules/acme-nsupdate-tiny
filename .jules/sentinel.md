@@ -1,0 +1,4 @@
+## 2024-05-15 - [nsupdate Command Injection via Stdin]
+**Vulnerability:** The `acme_nsupdate_tiny.py` script piped the TSIG key directly into `nsupdate`'s stdin. If the key contained newlines, `nsupdate` interpreted subsequent lines as new commands, allowing arbitrary DNS updates or other `nsupdate` commands.
+**Learning:** `subprocess.Popen` with `shell=False` protects against shell injection in arguments, but NOT against command injection within the input stream (stdin) of the executed program. Tools that read commands from stdin (like `nsupdate`, `mysql`, `openssl`) are vulnerable if input contains unescaped command separators (like `\n`).
+**Prevention:** Always validate or escape input data before piping it to stdin of interactive tools. For `nsupdate`, ensure keys do not contain newlines. Prefer using file-based inputs (e.g., `-k keyfile`) where supported to avoid stdin construction issues and process listing exposure.
