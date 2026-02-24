@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # coding: utf-8
-import argparse, base64, binascii, hashlib, json, logging, re, subprocess, sys, time
+import argparse, base64, binascii, hashlib, json, logging, re, subprocess, sys, time, os
 try:
     from urllib.request import Request, urlopen # Python 3
 except ImportError:
@@ -14,6 +14,7 @@ def _cmd(args, data=None):
         raise Exception("Cmd: {}\nRet: {}\nError:\n{}".format(" ".join(args), p.returncode, err.decode("utf-8")))
     return out
 def _nsupdate(cmd, key):
+    if key and "\n" in key: raise ValueError("TSIG key must not contain newlines")
     _cmd(["nsupdate"], (("" if key is None else "key " + key + "\n") + cmd + "\nsend").encode("utf-8"))
 def _req(url, data=None):
     headers = {"Content-Type": "application/jose+json", "User-Agent": "acme-nsupdate-tiny"}
@@ -87,5 +88,7 @@ if __name__ == "__main__":
     parser.add_argument("--production", default=False, action="store_true", help="use production server")
     parser.add_argument("--verbose", default=False, action="store_true", help="show debug info")
     args = parser.parse_args(sys.argv[1:])
+    if args.tsig_key and os.path.exists(args.tsig_key):
+        with open(args.tsig_key) as f: args.tsig_key = f.read().strip()
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING)
     print(sign(args.account_key, args.csr, PRODUCTION if args.production else STAGING, args.tsig_key, args.email))
