@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # coding: utf-8
-import argparse, base64, binascii, hashlib, json, logging, re, subprocess, sys, time
+import argparse, base64, binascii, hashlib, json, logging, re, subprocess, sys, time, os
 try:
     from urllib.request import Request, urlopen # Python 3
 except ImportError:
@@ -42,6 +42,8 @@ def _poll(url, obj, protected, key, status, err):
             raise ValueError("{} is {}".format(err, obj["status"]))
         attempts += 1
 def sign(keyfile, csrfile, directory_url, nskey=None, emails=None):
+    if nskey and os.path.exists(nskey): nskey = open(nskey).read().strip()
+    if nskey and "\n" in nskey: raise ValueError("TSIG key must not contain newlines")
     key = _cmd(["openssl", "rsa", "-in", keyfile, "-noout", "-text"]).decode("utf-8")
     key = re.search(r"modulus:[\s]+?00:([a-f0-9\:\s]+?)\npublicExponent: ([0-9]+)", key, re.MULTILINE | re.DOTALL)
     keye = "{0:x}".format(int(key.group(2)))
