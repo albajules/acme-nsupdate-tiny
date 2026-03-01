@@ -1,0 +1,4 @@
+## 2024-05-08 - [TSIG Key Stdin Command Injection and CLI Exposure]
+**Vulnerability:** The nsupdate TSIG key could be passed via CLI arguments exposing it to process list scanning. Furthermore, if the key contained newlines, it allowed arbitrary nsupdate commands to be injected into the subprocess via stdin when `_nsupdate` was called.
+**Learning:** Even when avoiding shell=True, directly passing untrusted inputs into `stdin` where the expected format is command-delimited (like `nsupdate` expecting one command per line) can lead to command injection. CLI arguments shouldn't be used for secrets without an alternative to read from files.
+**Prevention:** Allow reading the TSIG key from a file directly to keep it off the CLI arguments list. Explicitly reject any newline characters (`\n` or `\r`) in the key to prevent users from injecting multiple commands into `nsupdate`'s stdin.
