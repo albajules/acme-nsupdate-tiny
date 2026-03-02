@@ -1,0 +1,4 @@
+## 2025-03-02 - Command Injection & Secret Exposure via nsupdate
+**Vulnerability:** The `nsupdate` key (`--tsig-key`) can be passed via command-line arguments. This exposes the secret TSIG key to the system's process list via `ps`. Additionally, if the TSIG key contains newline characters, it allows an attacker to inject arbitrary `nsupdate` commands into the input stream because the TSIG key is appended directly to standard input along with other commands.
+**Learning:** Hardcoding secrets as CLI arguments is a security risk. Piping unsanitized inputs into standard streams of subprocesses opens the door for command injection.
+**Prevention:** Always permit sensitive keys/secrets to be read from a file rather than a CLI flag. Furthermore, validate the input to ensure it does not contain malicious characters like newlines (`\n`) that break the stream boundaries.
