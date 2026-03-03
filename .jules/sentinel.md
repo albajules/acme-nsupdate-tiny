@@ -1,0 +1,4 @@
+## 2024-05-24 - nsupdate stdin Command Injection via Newlines
+**Vulnerability:** The `_nsupdate` function takes a `key` parameter that is directly interpolated into a string passed to the `nsupdate` binary's standard input. It separated the key from the command with a newline (`\n`), allowing an attacker to inject arbitrary commands to `nsupdate` by including additional newlines in the `key` string.
+**Learning:** Command injection can occur not just through command-line arguments but also through standard input when a tool interprets inputs separated by specific characters (like newlines). We must validate and sanitize all inputs that are passed to external tools, even via `stdin`.
+**Prevention:** Always validate parameters before interpolating them into a sequence of commands passed to external processes. In this case, strictly rejecting newline characters in the `nskey` parameter prevents the injection.
