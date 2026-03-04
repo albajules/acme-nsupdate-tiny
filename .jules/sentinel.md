@@ -1,0 +1,4 @@
+## 2024-05-24 - Command Injection via `nsupdate` Standard Input
+**Vulnerability:** A command injection vulnerability was found in the `acme_nsupdate_tiny.py` script. The `nskey` variable, representing the TSIG key, was concatenated into a multiline string and passed to the `nsupdate` command's standard input without validation. An attacker could embed newline characters (`\n`) into the `nskey` argument to inject arbitrary `nsupdate` commands.
+**Learning:** Even when user input is not directly passed to a shell command line argument, it can still lead to command injection if passed directly to the standard input of interactive tools that parse multiline instructions (like `nsupdate`).
+**Prevention:** Strictly validate and sanitize all user input before passing it to any part of a subprocess call, including standard input. In this case, explicitly rejecting newlines (`\n`) in the TSIG key prevents the injection of additional `nsupdate` commands.
