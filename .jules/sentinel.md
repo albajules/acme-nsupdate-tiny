@@ -1,0 +1,4 @@
+## 2024-05-24 - nsupdate stdin Command Injection
+**Vulnerability:** The script interacts with `nsupdate` via the `_nsupdate` function, constructing a command string dynamically containing the user-supplied TSIG key (`nskey` parameter) and piping it to `nsupdate`'s stdin. A malicious user could inject newline (`\n`) characters into the `nskey` to run arbitrary `nsupdate` commands, like deleting DNS records.
+**Learning:** Even when not using `shell=True`, interactive programs that accept commands via standard input (like `nsupdate`) can be vulnerable to command injection if newlines or other command delimiters are not properly escaped or sanitized in user-supplied strings passed to stdin.
+**Prevention:** Always validate and sanitize user input that will be written to another process's standard input. For `nsupdate` keys specifically, strictly reject newline characters and any other command separators.
