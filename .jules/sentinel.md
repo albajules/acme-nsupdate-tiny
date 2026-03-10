@@ -1,0 +1,4 @@
+## 2026-03-10 - nsupdate Command Injection via TSIG key
+**Vulnerability:** The `acme_nsupdate_tiny.py` script constructs `nsupdate` commands by concatenating the TSIG key (`nskey` parameter) into a string, which is then executed. Since the key wasn't validated, an attacker could inject newlines (`\n`) or carriage returns (`\r`) to execute arbitrary `nsupdate` commands.
+**Learning:** Even when inputs are not executed in a typical shell, command interpreters like `nsupdate` that accept multi-line string input via standard input (`stdin`) are vulnerable to injection if newlines are not sanitized or rejected.
+**Prevention:** Strictly validate input formats before passing them to tools that accept arbitrary command strings via standard input, explicitly rejecting structural control characters like newlines and carriage returns.
