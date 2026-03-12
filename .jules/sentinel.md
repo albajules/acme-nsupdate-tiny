@@ -1,0 +1,4 @@
+## 2024-05-18 - Stdin Command Injection via `nsupdate`
+**Vulnerability:** Command injection via stdin when passing user-provided `nskey` to `nsupdate` subprocess. Newline (`\n`) and carriage return (`\r`) characters in `nskey` allowed executing arbitrary commands because `nsupdate` reads commands sequentially from stdin.
+**Learning:** Even when avoiding shell=True in `subprocess.Popen`, injection is possible if the underlying binary reads a multi-line script format from stdin, and user input is concatenated without validation or escaping into that stdin stream.
+**Prevention:** Always validate or sanitize user input to reject control characters (like `\n` and `\r`) before inserting it into commands executed via a binary's stdin stream.
