@@ -1,0 +1,4 @@
+## 2026-03-16 - [Command Injection via `nsupdate` stdin]
+**Vulnerability:** A command injection vulnerability in `acme_nsupdate_tiny.py` allowed an attacker to execute arbitrary `nsupdate` commands by injecting newline (`\n`) or carriage return (`\r`) characters into the TSIG key (`nskey`). Because `nskey` was passed directly into a formatted string piped to `nsupdate`'s standard input, newlines allowed subsequent arbitrary lines to be interpreted as discrete `nsupdate` commands.
+**Learning:** Even when inputs aren't executed in a shell via `shell=True` (or similar), passing unsanitized input into the `stdin` of a tool that interprets commands line-by-line (like `nsupdate`) can lead to arbitrary command execution within the context of that tool.
+**Prevention:** Strictly validate input strings to reject unexpected control characters (like `\n` and `\r`) before embedding them in commands passed to a subprocess via `stdin`.
