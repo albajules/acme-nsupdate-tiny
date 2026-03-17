@@ -1,0 +1,4 @@
+## 2024-05-18 - [Fix command injection in nsupdate]
+**Vulnerability:** Command injection via unsanitized user input (`nskey`) in `_nsupdate` function which invokes the `nsupdate` binary by writing to its stdin. If `nskey` contains newline (`\n`) or carriage return (`\r`) characters, an attacker can append arbitrary commands to the `nsupdate` stdin stream.
+**Learning:** Concatenating user input directly into a command or command's stdin stream without proper sanitization (like stripping or checking for newlines and control characters) creates a critical command injection vulnerability, especially in tools like `nsupdate` that interpret multi-line commands from stdin.
+**Prevention:** Strictly validate all user input that interacts with command execution or stdin. For `nsupdate`, explicitly reject newline (`\n`) and carriage return (`\r`) characters in the TSIG key. Fail securely with an appropriate exception.
