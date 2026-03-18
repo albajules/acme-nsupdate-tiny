@@ -1,0 +1,4 @@
+## 2024-03-18 - Command Injection via Newline in subprocess input
+**Vulnerability:** The script passed `nskey` (from `--tsig-key` argument) directly to `subprocess.Popen` via stdin for the `nsupdate` command without checking for newline (`\n`) or carriage return (`\r`) characters. This allows an attacker who controls the `nskey` variable to inject newlines and run arbitrary nsupdate commands.
+**Learning:** Command injection isn't just via command-line arguments but can occur when unsanitized input is written directly to the interactive shell or standard input of a process that treats newlines as command separators.
+**Prevention:** Strictly validate and reject any newline (`\n`) or carriage return (`\r`) characters in inputs that will be passed into a process's standard input stream where the process uses lines to delimit separate instructions.
