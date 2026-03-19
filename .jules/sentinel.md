@@ -1,0 +1,4 @@
+## 2024-05-24 - nsupdate Command Injection Vulnerability
+**Vulnerability:** The `nsupdate` command logic implicitly trusted the TSIG key parameter (`nskey`) without validation, which allowed command injection via newline (`\n`) characters since the key was concatenated directly into standard input for the `nsupdate` binary.
+**Learning:** Shell or command line tools that read multiline inputs via stdin can execute arbitrary instructions if unvalidated user inputs containing newlines or carriage returns are concatenated into the command stream.
+**Prevention:** Always validate and sanitize inputs passed to shell commands, particularly those taking multiline inputs where newline characters act as instruction separators. In Python, explicit rejection of `\n` and `\r` prevents the injection.
