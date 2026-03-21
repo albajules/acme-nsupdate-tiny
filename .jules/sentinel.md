@@ -1,0 +1,4 @@
+## 2026-03-21 - Command Injection in nsupdate via TSIG key
+**Vulnerability:** Command injection vulnerability discovered in `acme_nsupdate_tiny.py`. Unsanitized `nskey` TSIG key input allows a malicious actor to inject additional commands via newline (`\n`) and carriage return (`\r`) characters when executing `nsupdate`.
+**Learning:** Shell command wrappers like `_nsupdate` executing via `subprocess.Popen` where input includes user-provided data passed via `stdin` can be vulnerable to command injection if the underlying tool interprets certain characters as command delimiters.
+**Prevention:** Strictly validate all inputs used in system commands or subprocess invocations. For `nskey`, reject newline (`\n`) and carriage return (`\r`) characters before executing the command, ensuring they fail securely by raising a `ValueError`.
