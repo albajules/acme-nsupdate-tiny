@@ -1,0 +1,4 @@
+## 2024-05-20 - Command Injection via nsupdate stdin
+**Vulnerability:** The `nsupdate` command accepts commands via standard input. The script was directly interpolating the user-provided TSIG key (`nskey`) into the stdin payload for `nsupdate` without validation. If the `nskey` contained newline (`\n`) or carriage return (`\r`) characters, an attacker could inject arbitrary commands into the `nsupdate` session (e.g., deleting zones, adding rogue records).
+**Learning:** Command injection isn't just about command-line arguments; it can also occur when user-controlled data is written unescaped into the standard input of a process that treats that input as commands (like `nsupdate`, `sh`, `sqlplus`, etc.).
+**Prevention:** Always validate and sanitize user input before passing it to the stdin of command interpreters. In this case, strictly rejecting newlines in the TSIG key prevents the injection of subsequent commands.
