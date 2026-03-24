@@ -1,0 +1,4 @@
+## 2024-05-24 - nsupdate TSIG key Command Injection
+**Vulnerability:** The nsupdate TSIG key (`nskey`) input passed to `sign` and ultimately to `_nsupdate` was not validated to prevent newline (`\n`) and carriage return (`\r`) characters. This allows an attacker to inject arbitrary commands into the nsupdate input file that runs as part of the script execution.
+**Learning:** Command injection vulnerabilities can arise from injecting formatting characters like newlines into scripts that pipe or assemble string commands to interact with other system binaries, such as `nsupdate` taking string stdin.
+**Prevention:** Strictly validate any system tool input values by enforcing rules using regular expressions to drop characters that could break out of context. For example, reject input if `re.search(r"[\r\n]", nskey)` evaluates to `True`.
