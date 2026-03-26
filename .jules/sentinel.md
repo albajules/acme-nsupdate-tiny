@@ -1,0 +1,4 @@
+## 2026-03-26 - nsupdate command injection via stdin
+**Vulnerability:** The script `acme_nsupdate_tiny.py` passes the `nskey` argument directly into a string that is written to `nsupdate`'s stdin via subprocess `communicate()`. If a user provides an `nskey` containing newlines (`\n` or `\r`), they can inject arbitrary `nsupdate` commands.
+**Learning:** Even when using `subprocess.Popen` with an array of arguments (which prevents shell injection), writing unsanitized user input to the standard input (`stdin`) of an interactive command-line tool (like `nsupdate`) can lead to command injection within the context of that tool.
+**Prevention:** Strictly validate any user input that will be written to the stdin of interactive tools. In this case, rejecting any `nskey` containing newline or carriage return characters prevents the injection of subsequent commands.
