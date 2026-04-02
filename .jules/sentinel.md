@@ -1,0 +1,4 @@
+## 2024-07-25 - Command Injection in nsupdate via standard input
+**Vulnerability:** The script allowed arbitrary commands to be passed to `nsupdate` by including newline (`\n`) or carriage return (`\r`) characters in the `nskey` (TSIG key) parameter. The parameter was directly injected into standard input of the `nsupdate` subprocess without sanitization.
+**Learning:** Even when inputs are passed via standard input (stdin) rather than command-line arguments, command injection is still possible if the underlying tool interprets standard input as a sequence of commands. `nsupdate` executes commands line-by-line from stdin.
+**Prevention:** Validate and reject inputs containing newline and carriage return characters when the input is intended to be a single value and is used within a larger payload piped to a command interpreter like `nsupdate`.
