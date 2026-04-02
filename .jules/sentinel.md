@@ -1,0 +1,4 @@
+## 2024-04-02 - Sentinel: Fix nsupdate command injection vulnerability
+**Vulnerability:** A command injection vulnerability existed where `nsupdate` TSIG key input was directly concatenated into the command string without validation. If an attacker controlled the `nskey` input, they could inject newline characters (`\n` or `\r`) to execute arbitrary commands within the `nsupdate` stdin stream.
+**Learning:** `nsupdate` processes stdin commands sequentially. Directly prepending a key string like `key " + key + "\n"` allows for subsequent commands on new lines if the key itself contains newlines.
+**Prevention:** Strictly validate `nskey` to reject newline (`\n`) and carriage return (`\r`) characters, ensuring it only contains the expected key string format and cannot inject additional commands.
