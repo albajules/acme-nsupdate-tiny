@@ -1,0 +1,4 @@
+## 2024-05-18 - Command Injection in nsupdate wrapper
+**Vulnerability:** The `_nsupdate` function takes `cmd` and `key` arguments and uses them to construct an input string for the `nsupdate` binary process via `subprocess.Popen.communicate()`. A `key` parameter passed as `nskey` in the `sign` function containing newlines could inject arbitrary `nsupdate` commands into the payload.
+**Learning:** Functions that wrap shell binaries and pipe text commands to them using standard input must validate their arguments as strictly as `shell=True` subprocess calls. While direct OS command execution is mitigated by bypassing the shell, domain-specific commands (like `nsupdate` directives) can still be injected if delimiters (like newlines) are permitted in user-supplied strings.
+**Prevention:** Strictly validate or sanitize all external inputs that are destined for binary standard input, particularly looking for control characters such as `\n` and `\r`.
