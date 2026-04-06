@@ -1,0 +1,4 @@
+## 2024-05-24 - [Command Injection via Unvalidated TSIG Key]
+**Vulnerability:** The script allowed command injection when an unvalidated `nskey` (TSIG key) containing newlines (`\n`) or carriage returns (`\r`) was passed. Because `nskey` was concatenated directly into standard input for the `nsupdate` process using string interpolation (`"key " + key + "\n"`), arbitrary `nsupdate` commands could be injected.
+**Learning:** Even when inputs are passed as stdin rather than CLI arguments, if a subprocess parses stdin sequentially line-by-line (like `nsupdate`), newlines in variables acts identically to command injection.
+**Prevention:** Strictly validate string inputs passed into interactive command-line utilities via stdin. In this case, ensure strings do not contain newline or carriage return characters before allowing execution.
