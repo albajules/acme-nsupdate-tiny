@@ -1,0 +1,4 @@
+## 2025-04-07 - [Newline Injection in TSIG Key]
+**Vulnerability:** The script constructs commands for the `nsupdate` utility by concatenating user-provided inputs like `nskey` separated by newline characters (`\n`). This made the code vulnerable to a newline injection attack where an attacker could provide an `nskey` containing `\n` or `\r` to inject arbitrary commands into `nsupdate`.
+**Learning:** Concatenating user inputs directly into string-based command flows where structural tokens (like newlines) dictate operations introduces significant injection risks, especially when standard input interfaces (like `nsupdate` via `communicate`) are used without robust parsing or sanitation.
+**Prevention:** Always validate and sanitize user inputs that are used in command concatenation. For strictly typed values like keys (which are typically base64), reject inputs containing control characters such as newlines (`\n`) and carriage returns (`\r`).
