@@ -1,0 +1,4 @@
+## 2024-06-03 - Command Injection via Stdin Streams in nsupdate
+**Vulnerability:** The script uses `nsupdate` and constructs the input stream dynamically by concatenating the `nskey` argument. Attackers could embed newlines (`\n`) or carriage returns (`\r`) in the `nskey` argument, which were passed directly to `nsupdate` stdin stream, allowing arbitrary commands to be executed as part of the `nsupdate` session.
+**Learning:** Command injection can occur not just through system shell calls, but also when piping unvalidated user input directly into the standard input stream of a tool that interprets that input as separate commands. Always validate user inputs meant for formatted or multiline data streams.
+**Prevention:** Strictly validate any externally provided arguments that will be fed into a tool's standard input. Ensure newlines or special control characters that alter command parsing are explicitly checked for and rejected.
