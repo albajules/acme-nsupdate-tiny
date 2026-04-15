@@ -1,0 +1,4 @@
+## 2024-05-15 - Command Injection via Unsanitized Stdin String Concatenation
+**Vulnerability:** The `nskey` parameter (passed via `--tsig-key`) was directly concatenated with `\n` to the standard input of the `nsupdate` command subprocess, without any sanitization. An attacker could inject `\n` or `\r` into the TSIG key parameter to execute arbitrary `nsupdate` commands (command injection).
+**Learning:** String concatenation used to construct standard input for a subprocess can be just as dangerous as string concatenation for the command arguments themselves. Subprocesses that read complex DSLs from standard input (like `nsupdate` or `psql`) are vulnerable to injection via newline characters.
+**Prevention:** Always validate and sanitize user input before passing it to subprocess standard input. In this case, strictly reject newline (`\n`) and carriage return (`\r`) characters in the TSIG key.
