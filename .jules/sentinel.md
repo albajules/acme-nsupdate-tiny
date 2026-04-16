@@ -1,0 +1,4 @@
+## 2024-05-24 - Command Injection via TSIG Key in nsupdate
+**Vulnerability:** A command injection vulnerability existed where the `nskey` (TSIG key) parameter passed to `nsupdate` via stdin was not validated. An attacker could provide a key containing newline (`\n`) or carriage return (`\r`) characters to inject arbitrary `nsupdate` commands.
+**Learning:** External inputs incorporated into stdin payloads for subprocesses must be strictly validated. Even seemingly constrained inputs like keys can be vectors for injection if they control protocol flow (like `nsupdate`'s line-based command structure).
+**Prevention:** Always sanitize or strictly validate inputs used to construct subprocess stdin payloads. Reject characters that alter the protocol structure (like newlines in line-based protocols).
