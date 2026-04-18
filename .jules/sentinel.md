@@ -1,0 +1,4 @@
+## 2024-05-24 - [nsupdate Command Injection]
+**Vulnerability:** Command injection vulnerability in `_nsupdate` wrapper where TSIG keys were not sanitized. Because `nsupdate` reads commands sequentially from stdin via newlines, an attacker supplying a TSIG key (`nskey`) containing a newline (`\n`) could inject arbitrary `nsupdate` commands (such as deleting or modifying DNS records).
+**Learning:** Functions that wrap shell commands which read scripts or sequential instructions from stdin (like `nsupdate`, `bash`, `awk`) are vulnerable to injection if input parameters that are interpolated into the stdin stream contain newlines.
+**Prevention:** Strictly validate all inputs that are passed into stdin streams, specifically blocking newlines (`\n` and `\r`) or fully sanitizing the input to ensure it conforms exactly to the expected format.
