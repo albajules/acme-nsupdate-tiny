@@ -1,0 +1,4 @@
+## 2024-04-20 - Command Injection via Stdin Newlines
+**Vulnerability:** The `nsupdate` function interpolated the `nskey` TSIG key parameter directly into the stdin for the `nsupdate` subprocess without sanitization. An attacker controlling the `nskey` parameter could inject arbitrary `nsupdate` commands by including newline (`\n`) characters.
+**Learning:** Even when interacting with subprocesses securely via `subprocess.Popen` arguments rather than `shell=True`, if the subprocess uses standard input (stdin) interactively as a stream of commands (like `nsupdate`), any newlines in the input variables effectively act as command separators, allowing command injection.
+**Prevention:** Always validate and sanitize variables interpolated into interactive stdin streams, strictly rejecting command separators like newlines (`\n`) and carriage returns (`\r`).
