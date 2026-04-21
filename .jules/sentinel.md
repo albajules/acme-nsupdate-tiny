@@ -1,0 +1,4 @@
+## 2024-05-15 - [nsupdate Stdin Command Injection]
+**Vulnerability:** The `nsupdate` tool accepts commands via standard input. The implementation constructed this input by string concatenation, including user-provided `nskey` (TSIG key). If `nskey` contained newline (`\n`) or carriage return (`\r`) characters, an attacker could inject arbitrary `nsupdate` commands.
+**Learning:** Command injection vulnerabilities are not limited to command-line arguments but can also occur via standard input (`stdin`) when passing concatenated strings to external processes. It is crucial to validate all inputs, even those passed via `stdin`.
+**Prevention:** Strictly validate inputs passed to external processes via `stdin` to ensure they do not contain control characters or other unintended command separators.
