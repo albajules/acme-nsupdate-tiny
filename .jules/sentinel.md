@@ -1,0 +1,4 @@
+## 2026-04-24 - Fix nsupdate command injection
+**Vulnerability:** The `nskey` parameter passed to `sign` function could contain newline or carriage return characters, which was concatenated into a string passed to `subprocess.Popen` via `_cmd(["nsupdate"], ...)`. Because nsupdate reads instructions separated by newlines from stdin, an attacker could inject arbitrary nsupdate commands if they control the `nskey` variable.
+**Learning:** Functions that construct scripts or payloads to be passed via stdin to subprocesses (like nsupdate) are susceptible to command injection if input isn't validated for control characters.
+**Prevention:** Strictly validate any externally provided arguments that will be passed into shell or subprocess stdin (like `nskey`) for newline `\n` or carriage return `\r` characters.
