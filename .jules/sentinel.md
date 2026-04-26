@@ -1,0 +1,4 @@
+## 2024-04-26 - nsupdate command injection via TSIG key
+**Vulnerability:** Command injection vulnerability via `nsupdate` stdin when `nskey` contains newline/carriage return characters. The `nsupdate` function constructs an input string by concatenating `key ` + `key` + `\n` + `cmd` + `\nsend`, which is then fed into `nsupdate` via stdin. A malicious TSIG key containing newlines could prematurely terminate the key command and inject arbitrary commands to `nsupdate`.
+**Learning:** Input values that are used to construct stdin payloads for external binaries (like `nsupdate`) must be strictly sanitized to prevent injection attacks, similar to how SQL or shell command injection occurs. The lack of validation on `nskey` allowed this.
+**Prevention:** Validate input variables used in multiline shell/stdin commands to strictly reject or properly escape dangerous characters such as `\n` and `\r`.
