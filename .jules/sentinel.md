@@ -1,0 +1,4 @@
+## 2024-03-24 - Command Injection in nsupdate via TSIG key
+**Vulnerability:** The script uses `nsupdate` to automatically create/delete TXT records. When constructing the nsupdate commands, it concatenates the `nskey` TSIG key. Since `nsupdate` reads line-by-line via stdin, an attacker providing an `nskey` containing `\n` or `\r` can inject arbitrary `nsupdate` commands, resulting in command injection.
+**Learning:** Command injection is not limited to arguments of `subprocess.Popen` or shell commands. Passing unsanitized user input via STDIN to an interpreter or interactive shell (like `nsupdate`) is equally dangerous, as newlines can execute independent commands.
+**Prevention:** Strictly validate any input passed to command-line utilities via STDIN to reject structural control characters (like `\n` and `\r`). Even better, when passing secrets or structured data, use dedicated library methods or well-escaped protocols rather than piping strings.
