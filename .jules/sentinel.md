@@ -1,0 +1,4 @@
+## 2024-05-17 - Command Injection via TSIG Key
+**Vulnerability:** The script previously accepted a TSIG key (`nskey` argument) and embedded it into commands sent directly to the `nsupdate` utility via `stdin` without sanitization. An attacker could provide a key containing newline (`\n`) or carriage return (`\r`) characters to inject arbitrary `nsupdate` commands.
+**Learning:** External inputs passed directly into a shell or child process via stdin using concatenation must be strictly validated against malicious characters like newlines, which have special structural meaning in the target command stream (e.g., executing separate commands).
+**Prevention:** Always validate parameters representing single entities (like keys) that will be piped into subprocess streams to ensure they do not contain command-separating characters like `\n` or `\r`.
