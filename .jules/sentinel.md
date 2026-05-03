@@ -1,0 +1,4 @@
+## 2024-05-03 - nsupdate Standard Input Command Injection
+**Vulnerability:** The script previously accepted nskey containing newline characters (\n or \r). Because the nsupdate command is executed by passing a concatenated string into standard input (e.g., `_cmd(["nsupdate"], ("key " + key + "\n" + cmd + "\nsend").encode("utf-8"))`), allowing newlines in the key value allowed an attacker to inject arbitrary sub-commands to the nsupdate prompt.
+**Learning:** Whenever an external command relies on input passed as a structured block to standard input, standard injection vectors (like newlines for newline-delimited command systems such as nsupdate, ftp, etc.) must be strictly validated.
+**Prevention:** Strictly validate any externally provided parameters meant to be injected into multiline or delimited input streams to external processes. Reject any instances of delimiter characters (like `\n` or `\r`).
