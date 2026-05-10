@@ -1,0 +1,4 @@
+## 2024-03-20 - Command Injection via nsupdate key
+**Vulnerability:** Command injection vulnerability existed where the `nskey` input parameter passed to the `sign` function was directly appended to a string executed by the shell via `_cmd(["nsupdate"], ...)` allowing arbitrary shell command execution if the input included newline (`\n`) characters since `nsupdate` processes instructions line by line.
+**Learning:** `nsupdate` reads from stdin line by line, so embedding unvalidated input directly into the stdin data string can lead to command injection if newlines are present, bypassing normal shell execution context isolation.
+**Prevention:** Always validate and sanitize all inputs that are passed directly into commands or standard input executed by subprocesses, explicitly checking for and rejecting unexpected delimiters like newlines and carriage returns.
