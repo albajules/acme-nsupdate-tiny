@@ -42,6 +42,9 @@ def _poll(url, obj, protected, key, status, err):
             raise ValueError("{} is {}".format(err, obj["status"]))
         attempts += 1
 def sign(keyfile, csrfile, directory_url, nskey=None, emails=None):
+    # Security concern: nsupdate parses newlines as command separators.
+    # Must reject newlines in nskey to prevent command injection via stdin.
+    if nskey and ("\n" in nskey or "\r" in nskey): raise ValueError("Invalid TSIG key: newline characters not allowed")
     key = _cmd(["openssl", "rsa", "-in", keyfile, "-noout", "-text"]).decode("utf-8")
     key = re.search(r"modulus:[\s]+?00:([a-f0-9\:\s]+?)\npublicExponent: ([0-9]+)", key, re.MULTILINE | re.DOTALL)
     keye = "{0:x}".format(int(key.group(2)))
