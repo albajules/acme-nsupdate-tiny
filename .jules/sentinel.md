@@ -1,0 +1,4 @@
+## 2024-06-25 - Command Injection via nsupdate TSIG key
+**Vulnerability:** The `acme_nsupdate_tiny.py` script constructed strings for the `nsupdate` command without adequately escaping or validating the `nskey` parameter. This created a command injection vulnerability where a user could provide an `nskey` containing a newline character to append and execute arbitrary `nsupdate` commands.
+**Learning:** Even parameters that seem like they might just be configuration (like a DNS TSIG key) must be strictly validated if they are subsequently used to construct multi-line payloads or commands for external tools like `nsupdate`.
+**Prevention:** Always validate input to ensure it conforms to expected constraints (e.g., rejecting newlines and carriage returns) before passing it to systems or external commands, especially when the external command interprets those characters (like newlines acting as command separators in `nsupdate`).
