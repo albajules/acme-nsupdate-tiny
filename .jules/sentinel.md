@@ -1,0 +1,4 @@
+## 2024-03-24 - [nsupdate Command Injection via TSIG Key]
+**Vulnerability:** The `sign` function passed an unsanitized `nskey` directly to the `nsupdate` command's stdin using `subprocess.Popen.communicate()`. A malicious TSIG key containing newlines (`\n` or `\r`) could break out of the `key` directive and inject arbitrary `nsupdate` commands.
+**Learning:** Even when inputs seem unlikely to be malicious (like TSIG keys), any user-supplied string concatenated into a command's standard input or arguments must be strictly validated or escaped, especially when the command interprets specific characters like newlines as statement separators.
+**Prevention:** Validate input strings strictly against a whitelist of allowed characters or reject inputs containing dangerous characters (e.g., newlines) before they are passed to shell commands or interactive command tools via stdin.
