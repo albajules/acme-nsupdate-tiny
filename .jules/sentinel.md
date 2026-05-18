@@ -1,0 +1,4 @@
+## 2024-05-15 - Command Injection via Interactive Command Streams
+**Vulnerability:** The `nsupdate` utility accepts commands via standard input. Passing a TSIG key (`nskey`) containing a newline (`\n`) directly into the stdin stream of `nsupdate` without validation creates a command injection vulnerability, as newlines separate commands in the stream.
+**Learning:** Preventing shell command injection via subprocess argument arrays (`_cmd(["nsupdate"], ...)`) is insufficient if the subprocess itself is an interpreter or accepts interactive command streams via `stdin`. The input stream must be strictly validated or sanitized to prevent stream-based command injection.
+**Prevention:** Strictly validate or sanitize all inputs passed to interactive subprocess streams (like `nsupdate`'s stdin), explicitly rejecting control characters like newlines (`\n`) and carriage returns (`\r`).
