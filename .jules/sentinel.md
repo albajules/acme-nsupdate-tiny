@@ -1,0 +1,4 @@
+## 2024-05-18 - [Command Injection via nskey in nsupdate]
+**Vulnerability:** The script previously accepted a TSIG key (`nskey`) without validating its contents. Because the script interpolates the `nskey` directly into a shell command for `nsupdate` (separated by newlines), an attacker could provide an `nskey` string containing newlines (`\n`) and inject arbitrary nsupdate commands.
+**Learning:** Even when inputs seem to be used as configuration arguments for a specific tool, if the tool reads them via stdin with a line-based format, newlines and carriage returns can act as command separators and allow command injection.
+**Prevention:** Always validate configuration parameters or credentials for unintended structural characters (like newlines) when interpolating them into protocols or CLI tools that parse stdin linearly.
