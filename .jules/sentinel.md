@@ -1,0 +1,4 @@
+## 2024-05-18 - nsupdate Command Injection
+**Vulnerability:** The `nsupdate` utility accepts commands via standard input, and the script builds this input by concatenating a `key` parameter with the command, separated by newlines. Since the script didn't validate the `nskey` TSIG key input for newlines (`\n` or `\r`), an attacker could inject arbitrary commands into the `nsupdate` prompt by placing a newline in the TSIG key followed by their malicious command.
+**Learning:** Utilities that accept multiline input from standard input can be just as susceptible to command injection via newline injection as shell commands are susceptible to injection via metacharacters like `;`, `&`, or `|`.
+**Prevention:** Strictly validate input strings that will be interpolated into standard input streams, particularly ensuring newlines (`\n`, `\r`) are rejected or escaped if the target utility uses newlines to separate commands.
