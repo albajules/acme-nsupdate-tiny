@@ -1,0 +1,4 @@
+## 2026-05-30 - Fix command injection in nsupdate command
+**Vulnerability:** A command injection vulnerability in the `_nsupdate` function where `nskey` directly concatenated into the command payload allowed attackers to run arbitrary nsupdate commands using newlines (`\n`) and carriage returns (`\r`).
+**Learning:** Command string concatenation using external inputs can often lead to vulnerabilities, especially when inputs bypass normal parameter bounds and alter command structures.
+**Prevention:** Strictly validate inputs against unexpected characters, like line feeds or carriage returns, or use array formatting for subprocesses instead of shell concatenation where possible.
