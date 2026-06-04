@@ -1,0 +1,4 @@
+## 2024-06-04 - Command Injection in nsupdate
+**Vulnerability:** The `sign` function in `acme_nsupdate_tiny.py` passes the user-provided `nskey` directly into a shell command through `nsupdate`. An attacker can embed newline characters in `nskey` to prematurely terminate the `key` directive and inject arbitrary `nsupdate` commands (like modifying other DNS records).
+**Learning:** Even when inputs seem to be meant for configuration parameters (like TSIG keys), if they are passed unescaped or unvalidated into systems that parse based on control characters (like newlines in `nsupdate`'s stdin format), it leads to command injection vulnerabilities.
+**Prevention:** Strictly validate inputs that are incorporated into formatted text commands, specifically rejecting control characters like newlines (`\n`, `\r`) that alter the structure of the resulting command string.
