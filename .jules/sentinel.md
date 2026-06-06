@@ -1,0 +1,4 @@
+## 2024-05-13 - [nsupdate Command Injection]
+**Vulnerability:** The `sign` function lacked validation for `nskey` input, which is passed directly to the `_nsupdate` function. The `nskey` is appended to the nsupdate command string that gets executed via `subprocess.Popen` in `_cmd`. By supplying a crafted string with newlines (e.g. `key\ncommand`), an attacker could execute arbitrary nsupdate commands.
+**Learning:** The `nsupdate` utility accepts commands via standard input. When constructing this standard input via string concatenation dynamically from user-supplied fields (like `nskey`), newlines can act as command separators allowing command injection.
+**Prevention:** Strictly validate `nskey` to reject newline (`\n`) and carriage return (`\r`) characters before incorporating it into the string executed by the nsupdate subprocess.
