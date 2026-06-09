@@ -1,0 +1,4 @@
+## 2024-05-24 - nsupdate Command Injection via TSIG Key
+**Vulnerability:** The script interacts with `nsupdate` by passing commands to its standard input (`stdin`), which processes commands separated by newlines. The `nskey` (TSIG key) variable was not validated for newline characters (`\n` or `\r`), allowing a caller to inject arbitrary `nsupdate` commands by including newlines in the TSIG key.
+**Learning:** When interacting with line-based interactive command-line tools via stdin (like `nsupdate`), variables directly concatenated into the input stream must be strictly validated to exclude newline and carriage return characters to prevent command injection, especially when escaping mechanisms are not natively robust.
+**Prevention:** Always validate or sanitize untrusted input for control characters (specifically `\n` and `\r`) before interpolating it into command streams passed to line-processing tools like `nsupdate`.
