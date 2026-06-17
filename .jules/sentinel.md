@@ -1,0 +1,4 @@
+## 2025-02-18 - Prevent Command Injection via nsupdate TSIG key
+**Vulnerability:** The nsupdate TSIG key parameter (`nskey`) was being passed directly into the `nsupdate` command input string without any validation for newline (`\n`) or carriage return (`\r`) characters. This could allow an attacker to inject arbitrary `nsupdate` commands by supplying a malicious TSIG key.
+**Learning:** In bash commands constructed via `subprocess.Popen.communicate(data)`, if user-controlled input containing newlines is directly concatenated into the data stream (especially for tools like `nsupdate` that interpret newlines as command separators), it creates a command injection vulnerability.
+**Prevention:** Always validate and sanitize user input that will be part of a command stream, specifically rejecting dangerous characters like newlines when they are not expected.
