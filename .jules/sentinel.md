@@ -1,0 +1,4 @@
+## 2024-10-24 - Command Injection via Interactive Tool stdin
+**Vulnerability:** Passing unsanitized user input (like TSIG keys) containing newline characters into the `stdin` of interactive tools (like `nsupdate`) allows execution of arbitrary commands.
+**Learning:** Even when `shell=False` is used with `subprocess.Popen`, injecting structural control characters (e.g., `\n`) into standard input can lead to command injection in tools that parse multiline interactive input.
+**Prevention:** Always validate and sanitize input that forms part of `stdin` payloads for interactive tools, specifically rejecting newline (`\n`) and carriage return (`\r`) characters.
