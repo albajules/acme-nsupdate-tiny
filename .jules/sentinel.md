@@ -1,0 +1,4 @@
+## 2024-05-18 - Command Injection via stdin
+**Vulnerability:** The script takes the TSIG key (`nskey`) via command-line arguments and passes it directly to `nsupdate`'s stdin. An attacker could inject newlines (e.g., `keyname secret\n...`) to issue arbitrary interactive commands to the subprocess.
+**Learning:** Even when `shell=False` or `subprocess.Popen` without `shell=True` is used, command injection can still occur if unsanitized user input is passed into the `stdin` of interactive tools (like `nsupdate`, `ftp`, `mysql`, etc.) which have their own command languages.
+**Prevention:** Always validate and sanitize user input that is passed to subprocess stdin, specifically rejecting characters that act as command separators (like newlines or carriage returns) in the context of the interactive tool.
