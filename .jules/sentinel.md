@@ -1,0 +1,4 @@
+## 2024-05-18 - Control Character Injection via Subprocess Stdin
+**Vulnerability:** The `nsupdate` command receives unsanitized input (`nskey`) via `stdin` using `subprocess.Popen.communicate()`. Newlines or carriage returns in this input can allow an attacker to inject arbitrary `nsupdate` commands, leading to unauthorized DNS modifications.
+**Learning:** Passing unsanitized user input via `stdin` to interactive tools or subprocesses can lead to command injection even when `shell=True` is not used. The subprocess parses the input as its own internal commands.
+**Prevention:** Always validate and sanitize input written to subprocess `stdin`, especially rejecting newline (`\n`) and carriage return (`\r`) characters.
